@@ -67,6 +67,10 @@ android {
     val keystorePath = System.getenv("BUDDY_KEYSTORE")
     val uploadKeystorePath = System.getenv("BUDDY_UPLOAD_KEYSTORE")
     signingConfigs {
+        getByName("debug") {
+            val k = file("jardive-debug.keystore")
+            if (k.exists()) { storeFile = k; storePassword = "android"; keyAlias = "androiddebugkey"; keyPassword = "android" }
+        }
         if (keystorePath != null) {
             create("release") {
                 storeFile = file(keystorePath)
