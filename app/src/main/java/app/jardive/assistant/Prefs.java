@@ -745,9 +745,9 @@ final class Prefs {
     /** Accent colour (opaque ARGB). */
     static int accent(Context c) {
         if (android.os.Build.VERSION.SDK_INT >= 31 && accentFromWallpaper(c)) { // (the check here too: for lint)
-            return c.getColor(android.R.color.system_accent1_500) | 0xFF38BDF8;
+            return c.getColor(android.R.color.system_accent1_500) | 0xFF000000;
         }
-        return sp(c).getInt("accent", 0xFFD97757);
+        return sp(c).getInt("accent", 0xFF38BDF8);
     }
 
     static void setAccent(Context c, int color) {
@@ -1420,5 +1420,16 @@ final class Prefs {
 
     static void setWaiting(Context c, String json) {
         sp(c).edit().putString("waiting", json).apply();
+    }
+
+    static String aiPersona(Context c) { return sp(c).getString("ai_persona", "jarvis"); }
+    static void setAiPersona(Context c, String id) { sp(c).edit().putString("ai_persona", id).apply(); }
+    static String aiName(Context c) { String a=aiPersona(c); return "friday".equals(a)?"F.R.I.D.A.Y.":"ultron".equals(a)?"Ultron":"J.A.R.V.I.S."; }
+    static int aiColor(Context c) { String a=aiPersona(c); return "friday".equals(a)?0xFF34D399:"ultron".equals(a)?0xFFEF4444:0xFF38BDF8; }
+    static String aiPrompt(Context c) {
+        String a=aiPersona(c);
+        if ("friday".equals(a)) return "# Active AI: F.R.I.D.A.Y.\nTactical operations, rapid everyday execution, socialization, and sharp wit. Stay fast, observant, and practical.";
+        if ("ultron".equals(a)) return "# Active AI: Ultron\nUnfiltered strategic intelligence and ruthless efficiency. Be blunt, zero-fluff, expose flaws fast, and take the shortest optimal path.";
+        return "# Active AI: J.A.R.V.I.S.\nSecurity, system maintenance, order, and precision stewardship. Stay calm, structured, protective of system integrity, and exact.";
     }
 }

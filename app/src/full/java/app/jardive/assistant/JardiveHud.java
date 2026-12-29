@@ -52,6 +52,7 @@ final class JardiveHud {
     private final float density;
 
     private LinearLayout pillView;
+    private HandleView handleView;
     private DotView dotView;
     private BarsView barsView;
     private TextView telemetryView;
@@ -93,6 +94,8 @@ final class JardiveHud {
         pillBg.setStroke(Math.max(1, dp(1)), BORDER_SLATE);
         pillView.setBackground(pillBg);
 
+        handleView = new HandleView(ctx);
+        pillView.addView(handleView, new LinearLayout.LayoutParams(dp(14), dp(54)));
         dotView = new DotView(ctx);
         LinearLayout.LayoutParams dotLp = new LinearLayout.LayoutParams(dp(10), dp(10));
         dotLp.setMarginEnd(dp(8));
@@ -206,13 +209,19 @@ final class JardiveHud {
                 break;
         }
 
-        pillBg.setStroke(Math.max(1, dp(1)), borderColor);
-        dotView.setColor(dotColor);
-        barsView.setColor(dotColor);
-        barsView.setVisibility(showBars ? View.VISIBLE : View.GONE);
-        telemetryView.setText(text);
-        telemetryView.setTextColor(active ? TEXT_PRIMARY : TEXT_MUTED);
-        pillView.setPaddingRelative(dp(active ? 13 : 11), dp(active ? 9 : 7), dp(active ? 14 : 12), dp(active ? 9 : 7));
+        int aiC = Prefs.aiColor(ctx);
+        if (state == State.IDLE || state == State.EXECUTING) { dotColor = aiC; borderColor = (aiC & 0xFFFFFF) | 0xAA000000; }
+        if (!active) {
+            handleView.setColor(aiC); handleView.setVisibility(View.VISIBLE);
+            dotView.setVisibility(View.GONE); barsView.setVisibility(View.GONE); telemetryView.setVisibility(View.GONE);
+            pillView.setBackground(null); pillView.setElevation(0f); pillView.setMinimumHeight(0); pillView.setPadding(0,0,0,0);
+        } else {
+            handleView.setVisibility(View.GONE); dotView.setVisibility(View.VISIBLE); telemetryView.setVisibility(View.VISIBLE);
+            pillView.setBackground(pillBg); pillView.setElevation(dp(6)); pillView.setMinimumHeight(dp(36));
+            pillBg.setStroke(Math.max(1, dp(1)), borderColor); dotView.setColor(dotColor); barsView.setColor(dotColor);
+            barsView.setVisibility(showBars ? View.VISIBLE : View.GONE); telemetryView.setText(text);
+            telemetryView.setTextColor(TEXT_PRIMARY); pillView.setPaddingRelative(dp(13), dp(9), dp(14), dp(9));
+        }
 
         if (pillView.isAttachedToWindow()) {
             pillView.animate()
@@ -232,7 +241,8 @@ final class JardiveHud {
         pulseAnim.setRepeatCount(ValueAnimator.INFINITE);
         pulseAnim.addUpdateListener(a -> {
             pulsePhase = (float) a.getAnimatedValue();
-            if (dotView != null) dotView.setPhase(pulsePhase, state != State.IDLE);
+            if (handleView!=null&&handleView.getVisibility()==View.VISIBLE){handleView.setColor(Prefs.aiColor(ctx));handleView.setPhase(pulsePhase);}
+            if (dotView!=null&&dotView.getVisibility()==View.VISIBLE) dotView.setPhase(pulsePhase, state!=State.IDLE);
             if (barsView != null && barsView.getVisibility() == View.VISIBLE) {
                 barsView.setPhase(pulsePhase);
             }
@@ -408,7 +418,7 @@ final class JardiveHud {
             int w = getWidth(), h = getHeight();
             if (w <= 0 || h <= 0) return;
             float pulse = (float) (0.65 + 0.35 * Math.sin(phase));
-            int base = alert ? 0x00FF3B30 : 0x0038BDF8;
+            int base = alert ? 0x00FF3B30 : (Prefs.aiColor(getContext()) & 0x00FFFFFF);
             int softAlpha = Math.round(0x28 * pulse);
             int coreAlpha = Math.round(0xA8 * pulse);
 
@@ -421,6 +431,21 @@ final class JardiveHud {
             float inset = strokePx / 2f;
             r.set(inset, inset, w - inset, h - inset);
             c.drawRoundRect(r, 6f, 6f, border);
+        }
+    }
+
+    private static final class HandleView extends View {
+        private final Paint bg=new Paint(Paint.ANTI_ALIAS_FLAG),rim=new Paint(Paint.ANTI_ALIAS_FLAG),core=new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final RectF r=new RectF(); private int color=CYAN; private float phase; private final float d;
+        HandleView(Context c){super(c);d=c.getResources().getDisplayMetrics().density;bg.setColor(0xCC0B101B);rim.setStyle(Paint.Style.STROKE);rim.setStrokeWidth(Math.max(1f,d));rim.setColor(0x4DFFFFFF);}
+        void setColor(int c){if(color!=c){color=c;invalidate();}}
+        void setPhase(float p){phase=p;invalidate();}
+        @Override protected void onDraw(Canvas c){
+            float w=getWidth(),h=getHeight(),bw=6.5f*d,bh=h-6f*d,l=(w-bw)/2f,t=(h-bh)/2f;
+            r.set(l,t,l+bw,t+bh);c.drawRoundRect(r,bw/2f,bw/2f,bg);c.drawRoundRect(r,bw/2f,bw/2f,rim);
+            float u=(float)(0.55+0.45*Math.sin(phase)),cw=2.4f*d,ch=bh*0.56f;
+            core.setColor((color&0xFFFFFF)|(Math.round(230*u)<<24));
+            r.set((w-cw)/2f,(h-ch)/2f,(w+cw)/2f,(h+ch)/2f);c.drawRoundRect(r,cw/2f,cw/2f,core);
         }
     }
 }

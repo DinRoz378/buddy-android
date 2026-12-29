@@ -285,9 +285,19 @@ public class MainActivity extends Screen implements ChatHub.Listener, Account.Li
         top.addView(tile, new LinearLayout.LayoutParams(dp(this, 36), dp(this, 36)));
         LinearLayout name = column(this);
         name.setPaddingRelative(dp(this, 12), 0, 0, 0);
-        name.addView(title(this, "Buddy", 15));
+        name.addView(title(this, Prefs.aiName(this) + " \u25BE", 15));
+        View.OnClickListener pickAi = v -> {
+            String[] ids = {"jarvis", "friday", "ultron"};
+            String[] ls = {"J.A.R.V.I.S. — Security, order & precision", "F.R.I.D.A.Y. — Tactical ops, social & wit", "Ultron — Strategic logic & ruthless efficiency"};
+            String cur = Prefs.aiPersona(this);
+            int sel = "friday".equals(cur) ? 1 : "ultron".equals(cur) ? 2 : 0;
+            new android.app.AlertDialog.Builder(this).setTitle("Select AI Core").setSingleChoiceItems(ls, sel, (dg, w) -> {
+                Prefs.setAiPersona(this, ids[w]); Helper.syncUserInstructions(this); dg.dismiss(); draw();
+            }).show();
+        };
+        tile.setOnClickListener(pickAi); name.setOnClickListener(pickAi);
         LinearLayout status = row(this);
-        status.addView(dot(this, ready ? OK : ACCENT, 7));
+        status.addView(dot(this, ready ? Prefs.aiColor(this) : ACCENT, 7));
         TextView st = single(text(this, !ready ? getString(R.string.main_status_setup, setup.count(), setup.total)
                 : statusLine(cards.size() + waiting.size(), working.size()), 13, MUTED));
         st.setPaddingRelative(dp(this, 6), 0, 0, 0);

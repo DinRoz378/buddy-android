@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   jardive-apk:
@@ -35,20 +35,36 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "ndk;$NDK_VERSION" >/dev/null
           ANDROID_NDK_HOME="$ANDROID_HOME/ndk/$NDK_VERSION" native/build.sh
 
+      - name: Read version
+        id: ver
+        run: |
+          v=$(sed -n 's/.*VERSION = "\([^"]*\)".*/\1/p' app/src/main/java/app/jardive/assistant/BuildInfo.java)
+          echo "ver=$v" >> "$GITHUB_OUTPUT"
+          echo "tag=$(printf '%s' "$v" | tr ' ' '-')" >> "$GITHUB_OUTPUT"
+
       - name: Build Jardive APK
         run: ./gradlew --no-daemon assembleGithubDebug
 
-      - name: Package jardive.apk
+      - name: Package APK
         run: |
           mkdir -p dist
           apk=$(find app/build/outputs/apk/github/debug -name '*.apk' | head -n 1)
           test -n "$apk"
-          cp "$apk" dist/jardive.apk
-          ls -lh dist/jardive.apk
+          cp "$apk" "dist/jardive-${{ steps.ver.outputs.tag }}.apk"
 
-      - name: Upload jardive.apk artifact
-        uses: actions/upload-artifact@v4
+      - name: Upload raw APK artifact
+        uses: actions/upload-artifact@v7
         with:
-          name: jardive.apk
-          path: dist/jardive.apk
+          path: dist/jardive-${{ steps.ver.outputs.tag }}.apk
+          archive: false
           if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: Jardive ${{ steps.ver.outputs.ver }}
+          body_path: RELEASE_NOTES.md
+          files: dist/jardive-${{ steps.ver.outputs.tag }}.apk
+          prerelease: true

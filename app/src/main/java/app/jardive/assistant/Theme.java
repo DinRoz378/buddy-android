@@ -58,7 +58,7 @@ final class Theme {
     /** Fill Ui's palette for the current settings. Cheap; returns whether anything changed. */
     static boolean load(Context c) {
         boolean dark = isDark(c);
-        int accent = Edition.MCP ? 0xFF2F6BE0 : (Prefs.accent(c)==0xFF000000?0xFF38BDF8:Prefs.accent(c)); // Buddy MCP has its own blue and no choice of another
+        int accent = Edition.MCP ? 0xFF2F6BE0 : Prefs.accent(c); // Buddy MCP has its own blue and no choice of another
         String surface = Prefs.surface(c);
         String key = dark + "|" + accent + "|" + surface;
         if (key.equals(applied)) return false;

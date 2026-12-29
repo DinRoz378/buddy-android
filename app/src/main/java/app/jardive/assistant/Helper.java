@@ -203,7 +203,7 @@ final class Helper {
     /** Writes active "Your instructions for Jardive" into ~/.buddy/user-instructions.md and ~/.buddy/GEMINI.md. */
     static synchronized void syncUserInstructions(Context c) {
         try {
-            String block = UserInstructions.promptBlock(c);
+            String _u = UserInstructions.promptBlock(c); String block = Prefs.aiPrompt(c) + (_u.isEmpty() ? "" : "\n\n" + _u);
             if (block.isEmpty()) {
                 LinuxPath.delete(Linux.root(c), "root/.buddy/user-instructions.md");
                 LinuxPath.delete(Linux.root(c), "root/.buddy/GEMINI.md");
