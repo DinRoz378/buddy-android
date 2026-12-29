@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -10,7 +10,7 @@ import java.util.Set;
 public final class PairsTest {
     private static int checks, failed;
 
-    private static final String CODE = "app.buddy.code";
+    private static final String CODE = "app.jardive.code";
     private static final String RELEASE = "5d9ab7ef95182d6e5350e422c1eb402ccda51df3c3f3cc416ec4eb55d1fc9e00";
     private static final String STORE = "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff";
     private static final String OTHER = "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff";

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Stand-in for tools/prompt-diff.sh: "@service/model" as Buddy writes a chat's model. */
 class Providers {

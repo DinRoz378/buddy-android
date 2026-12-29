@@ -14,8 +14,8 @@
 
     <queries>
         <!-- Who asks for the screen, and whether the full Buddy is installed too -->
-        <package android:name="app.buddy.code" />
-        <package android:name="app.buddy.assistant" />
+        <package android:name="app.jardive.code" />
+        <package android:name="app.jardive.assistant" />
         <!-- The apps an agent may open (open_app, list_apps) -->
         <intent>
             <action android:name="android.intent.action.MAIN" />

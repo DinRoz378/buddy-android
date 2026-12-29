@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Checks SameLabel on a computer: tools/same-label-test.sh. */
 public class SameLabelTest {

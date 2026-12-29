@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** The bubble's menu on a screen: every set of actions, wherever the bubble is (tools/menu-place-test.sh). */
 public class MenuPlaceTest {

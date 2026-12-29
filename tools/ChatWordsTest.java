@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 import java.nio.charset.StandardCharsets;
 import java.util.regex.Matcher;

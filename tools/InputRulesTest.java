@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** What comes in from outside: files another app shares, text pasted in the Terminal, a typed npm registry. */
 public class InputRulesTest {
@@ -12,11 +12,11 @@ public class InputRulesTest {
     }
 
     public static void main(String[] a) {
-        String us = "app.buddy.assistant";
+        String us = "app.jardive.assistant";
         check("a photo", Rules.theirs("content", "media", us), true);
         check("another app's files", Rules.theirs("content", "com.example.files", us), true);
         check("one of another user's", Rules.theirs("content", "10@media", us), true);
-        check("Buddy Code's, for Buddy", Rules.theirs("content", "app.buddy.code.files", us), true);
+        check("Buddy Code's, for Buddy", Rules.theirs("content", "app.jardive.code.files", us), true);
         check("Buddy's own", Rules.theirs("content", us + ".files", us), false);
         check("the same with a user", Rules.theirs("content", "0@" + us + ".files", us), false);
         check("a path", Rules.theirs("file", null, us), false);

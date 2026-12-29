@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Stand-in for tools/prompt-diff.sh: one routine is saved. */
 class Routines {

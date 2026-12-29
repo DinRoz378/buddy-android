@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -105,7 +105,7 @@ public class ReportQueueTest {
         check("".equals(ReportQueue.clip("\uD83D\uDE00", 3)) && "\uD83D\uDE00".equals(ReportQueue.clip("\uD83D\uDE00x", 4)), "clip keeps a character whole");
 
         if (a.length > 0) { // the real function, on this machine
-            String report = "{\"app\":\"app.buddy.code\",\"version\":\"1\",\"agent\":\"Codex\",\"model\":\"\",\"reason\":\"wrong\",\"note\":\"é\",\"reply\":\"1+1=3\"}";
+            String report = "{\"app\":\"app.jardive.code\",\"version\":\"1\",\"agent\":\"Codex\",\"model\":\"\",\"reason\":\"wrong\",\"note\":\"é\",\"reply\":\"1+1=3\"}";
             check(ReportQueue.post(a[0], report) == 201, "the endpoint takes a report");
             check(ReportQueue.post(a[0], "{}") == 400, "and only a report");
             StringBuilder large = new StringBuilder(report.substring(0, report.length() - 2));

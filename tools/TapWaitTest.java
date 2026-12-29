@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Run by tools/tapwait-test.sh. */
 public final class TapWaitTest {

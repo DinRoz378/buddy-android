@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Run by tools/seen-text-test.sh. */
 public final class SeenTextTest {

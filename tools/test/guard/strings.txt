@@ -9,7 +9,7 @@ pass	cd /x && pnpm install
 pass	the --pm install flag
 pass	pm installed it
 pass	gadb connect
-pass	app.buddy.assistant
+pass	app.jardive.assistant
 pass	content://media/external
 pass	takeScreenshotOfPage
 fail	pm install -r a.apk
@@ -26,8 +26,8 @@ fail	content://sms/inbox
 fail	content://call_log/calls
 fail	cmd wifi status
 fail	enabled_accessibility_services
-fail	app.buddy.mcp
-fail	app.buddy.mcp.PAIR
+fail	app.jardive.mcp
+fail	app.jardive.mcp.PAIR
 fail	Landroid/accessibilityservice/AccessibilityService;
 fail	(Landroid/accessibilityservice/GestureDescription;)V
 fail	android/content/pm/PackageInstaller$Session

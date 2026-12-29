@@ -512,6 +512,17 @@ case "$CMD" in
     jq -cn --arg s "$SID" --arg r "$RT" '{type:"buddy_stopped",buddy_session:$s,buddy_run:$r}' | post
     run_is "$RP" "$SID" && end_run "$RP"
     exit 0 ;;
+  interrupt)
+    # Local keyword-triggered mid-speech interrupt: send SIGINT to active agent process tree
+    SID=${3:-}; valid_sid "$SID" || exit 2
+    S=$D/sessions/$SID P=$D/sessions/$SID/pid T=${4:-}
+    [[ "$T" =~ ^[0-9a-f]{16}$ ]] || T=""
+    if run_rec "$P" && { [ -z "$T" ] || [ -z "$RT" ] || [ "$T" = "$RT" ]; }; then
+      if run_is "$RP" "$SID"; then
+        kill -INT $(descendants "$RP") "$RP" 2>/dev/null || true
+      fi
+    fi
+    exit 0 ;;
   reap)
     # the app saw this chat's helper die without a word: what is left of its run goes, quietly
     SID=${3:-}; valid_sid "$SID" || exit 2
@@ -902,6 +913,10 @@ PERMS=$(cat "$D/permissions.md" 2>/dev/null)
 [ -n "$PERMS" ] && SYSTEM="$SYSTEM
 
 $PERMS"
+USER_INST=$(cat "$D/user-instructions.md" 2>/dev/null)
+[ -n "$USER_INST" ] && SYSTEM="$SYSTEM
+
+$USER_INST"
 # the background browser (Settings): its tools and when to use them, while it is on; never in a rule run
 BROWSER=0
 [ -e "$D/browser-on" ] && [ "$DEV" != rule ] && BROWSER=1
@@ -1647,6 +1662,11 @@ stream_opencode() {
 run_agy() {
   local h=$S/agy-home g=$HOME/.gemini/antigravity-cli f list tools sigs
   mkdir -p "$h/.gemini/config" "$h/.gemini/antigravity-cli" "$g" "$HOME/.gemini/config"
+  if [ -s "$D/GEMINI.md" ]; then
+    cp -f "$D/GEMINI.md" "$h/.gemini/GEMINI.md"
+  else
+    rm -f "$h/.gemini/GEMINI.md"
+  fi
   keep_login "$h/.gemini/antigravity-cli/antigravity-oauth-token" "$g/antigravity-oauth-token"
   for f in "$g"/* "$g"/.[!.]*; do
     [ -e "$f" ] || continue

@@ -1,7 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Builds a test app that tries to use Buddy MCP's service as an app it doesn't know, and lists what it got: nothing.
 #   tools/stranger-app.sh [package]     app.buddy.stranger by default; the APK is build/stranger/<package>.apk
-# With app.buddy.code it takes Buddy Code's name with another certificate, which must not help it either; Android
+# With app.jardive.code it takes Buddy Code's name with another certificate, which must not help it either; Android
 # installs that only where the real Buddy Code isn't. It is signed with a throwaway key made here on the first run, never
 # with Buddy's. It is for testing on a phone and never part of an app or a release.
 set -euo pipefail

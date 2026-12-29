@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Stand-in for tools/prompt-diff.sh: the core with the screen's layer the program gives it, or none. */
 class BuddyCore extends android.content.ContextWrapper {

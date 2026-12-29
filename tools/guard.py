@@ -28,8 +28,8 @@ Rules for play (Buddy Code):
   code/class     none of the full Buddy's screen, adb and updater classes (BuddyService, Bubble, ...)
   code/string    no string with 'pm install|grant|uninstall' (not after a letter, digit, underscore or dash, so
                  'npm install' passes), 'adb connect|pair|tcpip', app_process, adb_wifi_enabled, content://sms,
-                 content://call_log, 'cmd wifi status', enabled_accessibility_services or app.buddy.mcp
-  named          Buddy MCP by its package (app.buddy.mcp) in the manifest, a resource's text in any language, a text
+                 content://call_log, 'cmd wifi status', enabled_accessibility_services or app.jardive.mcp
+  named          Buddy MCP by its package (app.jardive.mcp) in the manifest, a resource's text in any language, a text
                  under assets/ or a res/ file; and by its name in a resource's text. Buddy Code finds it by what its
                  service does and shows the name it gives itself
   resources      no xml/accessibility_config, no ui_a11y_*, service_description, bubble_*, background_*, update_*,
@@ -91,7 +91,7 @@ ROOT = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 import editions  # noqa: E402  (tools/editions.py, next to this file)
 
-PKG = "app.buddy.assistant"
+PKG = "app.jardive.assistant"
 
 # ------------------------------------------------------------------------------------------------------------ rules
 
@@ -117,9 +117,9 @@ PLAY_PATTERNS = (
     ("content://call_log", re.compile(re.escape("content://call_log"))),
     ("cmd wifi status", re.compile(r"cmd\s+wifi\s+status")),
     ("enabled_accessibility_services", re.compile(re.escape("enabled_accessibility_services"))),
-    ("app.buddy.mcp", re.compile(re.escape("app.buddy.mcp"))),
+    ("app.jardive.mcp", re.compile(re.escape("app.jardive.mcp"))),
 )
-MCP_PACKAGE, MCP_NAME = "app.buddy.mcp", re.compile(r"buddy\s+mcp", re.I)
+MCP_PACKAGE, MCP_NAME = "app.jardive.mcp", re.compile(r"buddy\s+mcp", re.I)
 PLAY_STRING_NAMES = re.compile(
     r"(ui_a11y_.*|service_description|bubble_.*|background_.*|update_.*|debug_lock_.*|takeover_.*|phone_control.*)$")
 PLAY_SOURCE_WORDS = ("accessibilityservice", "TYPE_ACCESSIBILITY_OVERLAY", "dispatchGesture", "takeScreenshot(",
@@ -214,7 +214,7 @@ def mutf8(b):
 
 
 def descriptor_class(d):
-    """'Lapp/buddy/assistant/X;' -> 'app.buddy.assistant.X'; None for primitives and arrays."""
+    """'Lapp/jardive/assistant/X;' -> 'app.jardive.assistant.X'; None for primitives and arrays."""
     if d.startswith("L") and d.endswith(";"):
         return d[1:-1].replace("/", ".")
     return None
@@ -617,7 +617,7 @@ class Manifest(object):
 
 def describe(e, attr):
     """Where a manifest attribute is, for a problem: 'uses-permission android.permission.X', or
-    'service app.buddy.assistant.BuddyService: action name=android.accessibilityservice.AccessibilityService'."""
+    'service app.jardive.assistant.BuddyService: action name=android.accessibilityservice.AccessibilityService'."""
     if e.tag.startswith("uses-permission") and attr == "name":
         return "%s %s" % (e.tag, e.get("name"))
     for x in [e] + list(e.ancestors()):
@@ -820,7 +820,7 @@ class App(object):
     # -- questions
 
     def defined(self, simple):
-        """The app's classes named app.buddy.assistant.<simple> or one of its inner classes (not counting synthetic
+        """The app's classes named app.jardive.assistant.<simple> or one of its inner classes (not counting synthetic
         ones, whose number depends on the compiler)."""
         full = PKG + "." + simple
         return sorted(c for c, i in self.classes.items() if c == full or c.startswith(full + "$") and not i.synthetic)
@@ -989,7 +989,7 @@ def manifest_permissions(m, names):
 
 def downloaded_native():
     """play's Edition.DOWNLOADED_NATIVE; false until the field exists (Buddy Code downloads no native code)."""
-    path = os.path.join(ROOT, "app/src/play/java/app/buddy/assistant/Edition.java")
+    path = os.path.join(ROOT, "app/src/play/java/app/jardive/assistant/Edition.java")
     try:
         with open(path, encoding="utf-8") as f:
             m = re.search(r"\bDOWNLOADED_NATIVE\s*=\s*(true|false)\b", f.read())
@@ -1198,7 +1198,7 @@ def check_watch_release(app, name, listed=os.path.join(TOOLS, "editions.list")):
     if app.manifest is None:
         return [Problem("watch/id", "no manifest")]
     root = app.manifest.root
-    with open(os.path.join(ROOT, "app/src/main/java/app/buddy/assistant/BuildInfo.java"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "app/src/main/java/app/jardive/assistant/BuildInfo.java"), encoding="utf-8") as f:
         code = int(re.search(r"VERSION_CODE = (\d+)", f.read()).group(1)) + editions.code_add(listed, name)
     want = editions.parse(listed)[0][name]
     problems = []
@@ -1229,7 +1229,7 @@ def string_hits(strings):
 
 def play_cert():
     """mcp's Edition.PLAY_CERT, the certificate Google Play signs Buddy Code with; "" until the user has it."""
-    with open(os.path.join(ROOT, "mcp-app/src/main/java/app/buddy/assistant/Edition.java"), encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "mcp-app/src/main/java/app/jardive/assistant/Edition.java"), encoding="utf-8") as f:
         m = re.search(r'\bPLAY_CERT\s*=\s*"([^"]*)"', f.read())
     return m.group(1) if m else ""
 
@@ -1535,9 +1535,9 @@ def self_test():
             # (name, inputs, allowed classes, {app: the rules it breaks}, what play's problems must say)
             ("clean", build("clean", "ok.xml", base_classes), [], {"play": set(), "github": set(), "mcp": {"mcp/exported"}},
              []),
-            ("pm install", build("pm", "ok.xml", base_classes + ("app.buddy.assistant.Shell",)), [],
+            ("pm install", build("pm", "ok.xml", base_classes + ("app.jardive.assistant.Shell",)), [],
              {"play": {"code/string", "code/class"}, "github": set(), "mcp": {"mcp/class", "mcp/exported"}},
-             ["'pm install|grant|uninstall' in \"pm install -r \" in Shell", "app.buddy.assistant.Shell"]),
+             ["'pm install|grant|uninstall' in \"pm install -r \" in Shell", "app.jardive.assistant.Shell"]),
             ("accessibility manifest", build("a11y", "a11y.xml", base_classes), [],
              {"play": {"manifest"}, "github": set(), "mcp": {"mcp/exported"}},
              ["permission=android.permission.BIND_ACCESSIBILITY_SERVICE",
@@ -1556,9 +1556,9 @@ def self_test():
              {"play": set(), "github": set(), "mcp": {"mcp/permission", "mcp/exported"}}, []),
             ("Buddy MCP named", build("named", "named.xml", base_classes, res="named-res", assets="named-assets"), [],
              {"play": {"named"}, "github": set(), "mcp": {"mcp/exported"}},
-             ["queries: package name=app.buddy.mcp", "string/connect says 'Buddy MCP'", "string/translated says 'Buddy MCP'",
-              "string/open says 'app.buddy.mcp'", "assets/linux/notes.txt names app.buddy.mcp",
-              "res/xml/where.xml names app.buddy.mcp"]),
+             ["queries: package name=app.jardive.mcp", "string/connect says 'Buddy MCP'", "string/translated says 'Buddy MCP'",
+              "string/open says 'app.jardive.mcp'", "assets/linux/notes.txt names app.jardive.mcp",
+              "res/xml/where.xml names app.jardive.mcp"]),
             ("a tool provider's action", build("action", "action.xml", base_classes), [],
              {"play": set(), "github": set(), "mcp": {"mcp/exported"}}, []),
             ("Hexagon module", build("hexagon", "ok.xml", base_classes, libs=[
@@ -1627,7 +1627,7 @@ def self_test():
                 if want and said != ["activity app.buddy.fixture.Home is exported for android.intent.action.VIEW",
                                      "receiver app.buddy.fixture.Ping is exported"]:
                     failures.append("the watch app: what is exported (%s): %s" % (form, said))
-        app = load(build("watch-shell", "watch.xml", base_classes + ("app.buddy.assistant.Shell",), libs=[stt])["apk"])
+        app = load(build("watch-shell", "watch.xml", base_classes + ("app.jardive.assistant.Shell",), libs=[stt])["apk"])
         expect("the watch app with a class of another", {p.rule for p in check_watch(app, [])}, {"watch/lib", "watch/name"})
         expect("the watch app with a class for testing", {p.rule for p in check_watch(app, [], for_debug={"Shell"})},
                {"watch/lib", "watch/name", "watch/debug"})
@@ -1636,15 +1636,15 @@ def self_test():
             expect("a debuggable watch app, release %s" % release,
                    {p.rule for p in check_watch(app, [], release=release, for_debug={"Shell"})}, want)
         # what only counts once it goes out: the id, the version code, and for Google Play that it's a watch's
-        with open(os.path.join(ROOT, "app/src/main/java/app/buddy/assistant/BuildInfo.java"), encoding="utf-8") as f:
+        with open(os.path.join(ROOT, "app/src/main/java/app/jardive/assistant/BuildInfo.java"), encoding="utf-8") as f:
             code = int(re.search(r"VERSION_CODE = (\d+)", f.read()).group(1))
         for tag, name, package, plus, feature, alone, want in (
-                ("good", "watch-play", "app.buddy.code", 1000000, "", "false", set()),
-                ("github", "watch", "app.buddy.watch", 0, "", "false", set()),
-                ("swapped", "watch-play", "app.buddy.watch", 0, "", "false", {"watch/id"}),
-                ("phone-code", "watch-play", "app.buddy.code", 0, "", "false", {"watch/id"}),
-                ("optional", "watch-play", "app.buddy.code", 1000000, ' android:required="false"', "false", {"watch/store"}),
-                ("alone", "watch-play", "app.buddy.code", 1000000, "", "true", {"watch/store"})):
+                ("good", "watch-play", "app.jardive.code", 1000000, "", "false", set()),
+                ("github", "watch", "app.jardive.watch", 0, "", "false", set()),
+                ("swapped", "watch-play", "app.jardive.watch", 0, "", "false", {"watch/id"}),
+                ("phone-code", "watch-play", "app.jardive.code", 0, "", "false", {"watch/id"}),
+                ("optional", "watch-play", "app.jardive.code", 1000000, ' android:required="false"', "false", {"watch/store"}),
+                ("alone", "watch-play", "app.jardive.code", 1000000, "", "true", {"watch/store"})):
             made = os.path.join(work, "watch-%s.xml" % tag)
             with open(made, "w", encoding="utf-8") as f:
                 f.write("""<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="%s" android:versionCode="%d">
@@ -1663,7 +1663,7 @@ def self_test():
         problems, _ = run_checks("play", app, [], sources=False, downloaded=True)
         expect("downloaded native code allowed (play, apk)", {p.rule for p in problems}, set())
         # what the problems say: the class a string is in, and nothing about 'npm install'
-        app = load(build("detail", "ok.xml", base_classes + ("app.buddy.assistant.Shell",))["apk"])
+        app = load(build("detail", "ok.xml", base_classes + ("app.jardive.assistant.Shell",))["apk"])
         problems, _ = run_checks("play", app, [], sources=False, downloaded=False)
         text = "\n".join(p.detail for p in problems)
         if "'pm install|grant|uninstall'" not in text or " in Shell" not in text or "npm install" in text:

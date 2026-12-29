@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Run by tools/skill-text-test.sh. */
 public final class SkillTextTest {

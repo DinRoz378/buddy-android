@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Run by tools/service-types-test.sh. */
 public final class ServiceTypesTest {

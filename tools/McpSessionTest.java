@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;

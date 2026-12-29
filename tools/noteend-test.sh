@@ -6,5 +6,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/NoteEnd.java tools/NoteEndTest.java
-java -cp "$out" app.buddy.assistant.NoteEndTest
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/jardive/assistant/NoteEnd.java tools/NoteEndTest.java
+java -cp "$out" app.jardive.assistant.NoteEndTest

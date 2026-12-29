@@ -6,8 +6,8 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-pair=app/src/pair/java/app/buddy/assistant
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/RunControl.java \
+pair=app/src/pair/java/app/jardive/assistant
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/jardive/assistant/RunControl.java \
   "$pair"/McpProtocol.java "$pair"/McpPipe.java "$pair"/McpOutbox.java \
-  app/src/play/java/app/buddy/assistant/CallTable.java tools/CallTableTest.java
-java -cp "$out" app.buddy.assistant.CallTableTest
+  app/src/play/java/app/jardive/assistant/CallTable.java tools/CallTableTest.java
+java -cp "$out" app.jardive.assistant.CallTableTest

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Checks OwnCopy on a computer: tools/owncopy-test.sh. */
 public class OwnCopyTest {

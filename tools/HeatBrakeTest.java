@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 public final class HeatBrakeTest {
     private static int checks, failed;

@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Stand-ins for what Untrusted names of the rest of Buddy (tools/chat-words-test.sh). */
 final class BuddyApp {

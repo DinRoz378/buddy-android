@@ -5,5 +5,5 @@ set -eu
 cd "$(dirname "$0")/.."
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
-javac -encoding UTF-8 -d "$out" app/src/main/java/app/buddy/assistant/InstallNote.java tools/InstallNoteTest.java
-java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$out" app.buddy.assistant.InstallNoteTest
+javac -encoding UTF-8 -d "$out" app/src/main/java/app/jardive/assistant/InstallNote.java tools/InstallNoteTest.java
+java -Dfile.encoding=UTF-8 -Dstdout.encoding=UTF-8 -cp "$out" app.jardive.assistant.InstallNoteTest

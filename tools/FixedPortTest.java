@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Prints the shell lines tools/fixedport-test.sh runs with a stand-in adb. */
 public final class FixedPortTest {

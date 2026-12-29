@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** NextAgent on a computer, run by tools/nextagent-test.sh: what the model list shows while a picked agent waits. */
 public final class NextAgentTest {

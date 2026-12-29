@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Stand-in for tools/prompt-diff.sh: a text of the app's is its number (only labels for Buddy's own screens ask one). */
 class BuddyApp extends android.app.Application {

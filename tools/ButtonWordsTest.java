@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** The words Guard asks on, as tools/button-words-test.sh runs it. */
 public final class ButtonWordsTest {

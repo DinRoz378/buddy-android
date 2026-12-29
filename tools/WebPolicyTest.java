@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 public class WebPolicyTest {
     public static void main(String[] args) {

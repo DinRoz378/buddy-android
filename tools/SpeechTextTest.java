@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.ByteArrayOutputStream;

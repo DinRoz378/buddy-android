@@ -288,7 +288,7 @@ SELF_TEST_A = """N: android=http://schemas.android.com/apk/res/android (line=2)
   E: manifest (line=2)
     A: http://schemas.android.com/apk/res/android:versionCode(0x0101021b)=563
     A: http://schemas.android.com/apk/res/android:versionName(0x0101021c)="2.9.2" (Raw: "2.9.2")
-    A: package="app.buddy.code" (Raw: "app.buddy.code")
+    A: package="app.jardive.code" (Raw: "app.jardive.code")
       E: uses-sdk (line=7)
         A: http://schemas.android.com/apk/res/android:minSdkVersion(0x0101020c)=30
         A: http://schemas.android.com/apk/res/android:targetSdkVersion(0x01010270)=36
@@ -298,13 +298,13 @@ SELF_TEST_A = """N: android=http://schemas.android.com/apk/res/android (line=2)
         A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.permission.VIBRATE" (Raw: "android.permission.VIBRATE")
       E: application (line=20)
         A: http://schemas.android.com/apk/res/android:label(0x01010001)=@0x7f100012
-        A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.BuddyApp" (Raw: "app.buddy.assistant.BuddyApp")
+        A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.jardive.assistant.BuddyApp" (Raw: "app.jardive.assistant.BuddyApp")
           E: activity (line=30)
-            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.AssistActivity" (Raw: "app.buddy.assistant.AssistActivity")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.jardive.assistant.AssistActivity" (Raw: "app.jardive.assistant.AssistActivity")
             A: http://schemas.android.com/apk/res/android:exported(0x01010010)=true
           E: activity-alias (line=40)
-            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.buddy.assistant.AssistButtons" (Raw: "app.buddy.assistant.AssistButtons")
-            A: http://schemas.android.com/apk/res/android:targetActivity(0x01010202)="app.buddy.assistant.AssistActivity" (Raw: "app.buddy.assistant.AssistActivity")
+            A: http://schemas.android.com/apk/res/android:name(0x01010003)="app.jardive.assistant.AssistButtons" (Raw: "app.jardive.assistant.AssistButtons")
+            A: http://schemas.android.com/apk/res/android:targetActivity(0x01010202)="app.jardive.assistant.AssistActivity" (Raw: "app.jardive.assistant.AssistActivity")
           E: meta-data (line=50)
             A: http://schemas.android.com/apk/res/android:name(0x01010003)="some.key" (Raw: "some.key")
             A: http://schemas.android.com/apk/res/android:value(0x01010024)="https://example.org/a:b" (Raw: "https://example.org/a:b")
@@ -348,11 +348,11 @@ def self_test():
     check("another order, other line numbers and another id for the same resource compare the same", a == b)
     check("a different versionCode shows only in the notes", a_settings != b_settings)
 
-    full_name = '"app.buddy.assistant.BuddyApp" (Raw: "app.buddy.assistant.BuddyApp")'
+    full_name = '"app.jardive.assistant.BuddyApp" (Raw: "app.jardive.assistant.BuddyApp")'
     relative = SELF_TEST_A.replace(full_name, '".BuddyApp"')
-    check("a relative class name reads against the package, here app.buddy.code, so it is a difference",
+    check("a relative class name reads against the package, here app.jardive.code, so it is a difference",
           tree(relative)[0] != a)
-    in_full = SELF_TEST_A.replace('"app.buddy.code" (Raw: "app.buddy.code")', '"app.buddy.assistant"')
+    in_full = SELF_TEST_A.replace('"app.jardive.code" (Raw: "app.jardive.code")', '"app.jardive.assistant"')
     check("a relative class name under the Java package compares the same as the full one",
           tree(in_full.replace(full_name, '".BuddyApp"'))[0] == tree(in_full)[0])
 
@@ -368,8 +368,8 @@ def self_test():
     alias = lines[18:21]
     swapped = "".join(lines[:15] + alias + act + lines[21:])
     check("an alias before its target activity is reported",
-          tree(swapped)[2] == ["activity-alias app.buddy.assistant.AssistButtons comes before its target activity "
-                               "app.buddy.assistant.AssistActivity"])
+          tree(swapped)[2] == ["activity-alias app.jardive.assistant.AssistButtons comes before its target activity "
+                               "app.jardive.assistant.AssistActivity"])
     try:
         parse_dump("  E: application (line=1)\n", {})
         check("a dump without <manifest> fails", False)

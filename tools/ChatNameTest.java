@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** What becomes a chat's name and what doesn't, see tools/chatname-test.sh. */
 final class ChatNameTest {

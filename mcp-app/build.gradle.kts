@@ -5,7 +5,7 @@ plugins {
 // Buddy MCP, the companion app that lends the phone's screen to Buddy Code. Like the other apps it takes its version
 // from BuildInfo.java and its folders from tools/editions.list (read in the root build.gradle.kts), as the phone build
 // (APP=mcp ./build.sh) does.
-val buildInfo = rootProject.file("app/src/main/java/app/buddy/assistant/BuildInfo.java").readText()
+val buildInfo = rootProject.file("app/src/main/java/app/jardive/assistant/BuildInfo.java").readText()
 val appVersionName = Regex("""VERSION = "([^"]+)"""").find(buildInfo)!!.groupValues[1]
 val appVersionCode = Regex("""VERSION_CODE = (\d+)""").find(buildInfo)!!.groupValues[1].toInt()
 
@@ -40,7 +40,7 @@ abstract class StagePickedAssets : Sync() {
 }
 
 android {
-    namespace = "app.buddy.assistant"
+    namespace = "app.jardive.assistant"
     compileSdk = 36
 
     defaultConfig {

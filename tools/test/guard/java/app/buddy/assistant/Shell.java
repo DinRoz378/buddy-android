@@ -1,4 +1,4 @@
-package app.buddy.assistant;
+package app.jardive.assistant;
 
 /** Named like the full Buddy's adb shell class, and holding a command Buddy Code must not carry. */
 final class Shell {
