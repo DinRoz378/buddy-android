@@ -50,7 +50,7 @@
         android:localeConfig="@xml/locales_config"
         android:label="@string/app_name"
         android:icon="@mipmap/ic_launcher"
-        android:roundIcon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:allowBackup="false"
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
@@ -318,7 +318,7 @@
         <service
             android:name=".JardiveTileService"
             android:exported="true"
-            android:icon="@drawable/ic_qs_jardive"
+            android:icon="@mipmap/ic_launcher"
             android:label="@string/jardive_qs_tile_label"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter>
