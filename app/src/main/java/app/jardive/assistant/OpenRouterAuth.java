@@ -22,7 +22,7 @@ import java.util.Base64;
  * Sign in with OpenRouter, no key to copy: OpenRouter's OAuth with PKCE (openrouter.ai/docs, "OAuth PKCE"). The
  * browser opens OpenRouter's page; once the user allows it, OpenRouter sends the browser back to
  * http://localhost:&lt;port&gt;/openrouter-callback, which Buddy's own server on this phone answers (McpServer.PORT,
- * the app's own), and Buddy trades the code for a key of its own. The key is saved where a pasted OpenRouter key goes
+ * the app's own), and Jardive trades the code for a key of its own. The key is saved where a pasted OpenRouter key goes
  * (Providers, Secrets).
  * OpenRouter's docs allow localhost callbacks on any port.
  */
@@ -67,7 +67,7 @@ final class OpenRouterAuth {
         freeOnly = free;
         // the state rides in the callback address itself: OpenRouter's documented redirect carries only the code
         return "https://openrouter.ai/auth?callback_url=" + enc(CALLBACK + "?state=" + state) + "&code_challenge="
-                + challenge(verifier) + "&code_challenge_method=S256&key_label=Buddy";
+                + challenge(verifier) + "&code_challenge_method=S256&key_label=Jardive";
     }
 
     /** 32 random bytes → 43 characters, as RFC 7636 asks of a verifier. */
@@ -97,7 +97,7 @@ final class OpenRouterAuth {
 
     /**
      * The browser came back (McpServer, no token: it's the browser): only the pending sign-in's own state is taken,
-     * once, within its 10 minutes. The page says nothing of what came in; Buddy says how it went.
+     * once, within its 10 minutes. The page says nothing of what came in; Jardive says how it went.
      */
     static String callback(Context c, String query) {
         String code = null, got = null;
@@ -220,7 +220,7 @@ final class OpenRouterAuth {
             p.shown.clear();
             for (String m : Providers.chatModels(models)) if (m.endsWith(":free")) p.shown.add(m);
             if (!p.shown.isEmpty()) p.model = p.shown.iterator().next();
-            // none listed (none today, or past the 300 Buddy keeps): a normal connection, and the user is told so
+            // none listed (none today, or past the 300 Jardive keeps): a normal connection, and the user is told so
             else noFree = true;
         }
         Providers.save(c, p, key);

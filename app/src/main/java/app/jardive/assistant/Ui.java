@@ -176,12 +176,14 @@ final class Ui {
         return t;
     }
 
-    static GradientDrawable rounded(Context c, int color, int radiusDp) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(color);
-        d.setCornerRadius(dp(c, radiusDp));
-        return d;
-    }
+    private static int cl(int v){return v<0?0:v>255?255:v;}
+private static void applyGlass(Context c,GradientDrawable d,int k){
+int b=Math.max(1,Math.round(c.getResources().getDisplayMetrics().density));
+for(int s:new int[]{0xFF111622,0xFF121824,0xFF0C1018,0xFF1B2333,0xFF1C2536,0xFF151C2B,0xFF161E2E,0xFF101622,0xFF161E2C})
+if(k==s){int r=(k>>16)&255,g=(k>>8)&255,u=k&255;d.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);d.setColors(new int[]{(0xE8<<24)|(cl(r+18)<<16)|(cl(g+22)<<8)|cl(u+32),(0xD8<<24)|(cl(r-4)<<16)|(cl(g-4)<<8)|cl(u-2)});d.setStroke(b,0x26FFFFFF);return;}
+if(k==0xFF38BDF8){d.setOrientation(GradientDrawable.Orientation.TOP_BOTTOM);d.setColors(new int[]{0xFF56D0FF,0xFF0EA5E9});d.setStroke(b,0x66E0F2FE);return;}
+d.setColor(k);if((k&0xFFFFFF)==0x38BDF8&&(k>>>24)>16)d.setStroke(b,0x4438BDF8);}
+static GradientDrawable rounded(Context c,int k,int r){float z=c.getResources().getDisplayMetrics().density;GradientDrawable d=new GradientDrawable();d.setCornerRadius((r>=10&&r<=16?18:r)*z);applyGlass(c,d,k);return d;}
 
     static GradientDrawable outlined(Context c, int fill, int radiusDp, int stroke, int strokeDp) {
         GradientDrawable d = rounded(c, fill, radiusDp);
@@ -218,13 +220,7 @@ final class Ui {
     }
 
     /** Per-corner radii in dp: top-left, top-right, bottom-right, bottom-left. */
-    static GradientDrawable corners(Context c, int color, int tl, int tr, int br, int bl) {
-        GradientDrawable d = new GradientDrawable();
-        d.setColor(color);
-        float a = dp(c, tl), b = dp(c, tr), e = dp(c, br), f = dp(c, bl);
-        d.setCornerRadii(new float[]{a, a, b, b, e, e, f, f});
-        return d;
-    }
+    static GradientDrawable corners(Context c,int k,int a,int b,int e,int f){float z=c.getResources().getDisplayMetrics().density;GradientDrawable d=new GradientDrawable();d.setCornerRadii(new float[]{a*z,a*z,b*z,b*z,e*z,e*z,f*z,f*z});applyGlass(c,d,k);return d;}
 
     static GradientDrawable oval(int color) {
         GradientDrawable d = new GradientDrawable();

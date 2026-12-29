@@ -1,7 +1,15 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- The logo on the setup guide's first page (OnboardingActivity), 88 dp wide and cut to round corners there: Buddy's face
-     on the ground of its launcher icon. Buddy Code has its own (app/src/play/res). -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@drawable/ic_launcher_background" />
-    <item android:drawable="@drawable/bubble_face" android:width="64dp" android:height="64dp" android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108"><path android:fillColor="#0B101B" android:pathData="M54,3.24a50.76,50.76 0 1,1 0,101.52a50.76,50.76 0 1,1 0,-101.52z"/><group android:pivotX="54" android:pivotY="54" android:scaleX="1.3" android:scaleY="1.3">
+    <path android:pathData="M56.5,24.1 A30,30 0 0,1 81.2,66.6" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M78.7,70.9 A30,30 0 0,1 29.3,70.9" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M26.8,66.6 A30,30 0 0,1 51.5,24.1" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M54,24 L54,39.5" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M80,69 L65.5,60.6" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M28,69 L42.5,60.6" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineCap="butt" />
+    <path android:pathData="M34.5,40.5 L73.5,40.5 L54,74.3 Z" android:strokeWidth="2.8" android:strokeColor="#FFFFFF" android:strokeLineJoin="miter" />
+    <path android:pathData="M43.2,45.5 L64.8,45.5 L54,64.2 Z" android:strokeWidth="2.0" android:strokeColor="#FFFFFF" android:strokeLineJoin="miter" />
+    <path android:fillColor="#38BDF8" android:pathData="M54,48.2 Q54,52.7 58.5,52.7 Q54,52.7 54,57.2 Q54,52.7 49.5,52.7 Q54,52.7 54,48.2 Z" />
+</group><path android:fillColor="#0000" android:strokeColor="#9938BDF8" android:strokeWidth="2.6" android:pathData="M54,5.4a48.6,48.6 0 1,1 0,97.2a48.6,48.6 0 1,1 0,-97.2z"/></vector>

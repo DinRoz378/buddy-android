@@ -26,6 +26,11 @@ import java.nio.charset.StandardCharsets;
  * dictation goes on, so nothing in Linux can listen in the background.
  */
 final class MicServer {
+static java.net.ServerSocket rs()throws java.io.IOException{java.net.ServerSocket s=new java.net.ServerSocket();s.setReuseAddress(true);return s;}
+static java.net.ServerSocket rs(int p)throws java.io.IOException{java.net.ServerSocket s=rs();s.bind(new java.net.InetSocketAddress(p));return s;}
+static java.net.ServerSocket rs(int p,int b)throws java.io.IOException{java.net.ServerSocket s=rs();s.bind(new java.net.InetSocketAddress(p),b);return s;}
+static java.net.ServerSocket rs(int p,int b,java.net.InetAddress a)throws java.io.IOException{java.net.ServerSocket s=rs();s.bind(new java.net.InetSocketAddress(a,p),b);return s;}
+
     private static final String FOLDER = "root/.buddy", SOCKET = FOLDER + "/mic.sock";
 
     /** The socket recorders connect to. */
