@@ -109,7 +109,7 @@ public class InstructionsActivity extends Screen {
         if (items.isEmpty()) {
             LinearLayout empty = column(this);
             empty.setPaddingRelative(dp(this, 20), dp(this, 24), dp(this, 20), dp(this, 24));
-            empty.setBackground(rounded(this, CARD, 16, LINE, 1));
+            empty.setBackground(roundedStroke(this, CARD, 16, LINE, 1));
 
             TextView emptyTitle = title(this, getString(R.string.jardive_instructions_empty), 16);
             emptyTitle.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -144,7 +144,7 @@ public class InstructionsActivity extends Screen {
             LinearLayout card = column(this);
             card.setAlpha(on ? 1f : 0.55f);
             card.setPaddingRelative(dp(this, 16), dp(this, 14), dp(this, 12), dp(this, 12));
-            card.setBackground(rounded(this, CARD, 16, on ? 0x3338BDF8 : LINE, 1));
+            card.setBackground(roundedStroke(this, CARD, 16, on ? 0x3338BDF8 : LINE, 1));
 
             TextView body = text(this, item.text, 15, TEXT);
             body.setLineSpacing(dp(this, 2), 1.15f);
@@ -193,7 +193,7 @@ public class InstructionsActivity extends Screen {
         input.setMaxLines(6);
         input.setTextColor(TEXT);
         input.setHintTextColor(MUTED);
-        input.setBackground(rounded(this, CARD2, 12, 0x6638BDF8, 1));
+        input.setBackground(roundedStroke(this, CARD2, 12, 0x6638BDF8, 1));
         input.setPaddingRelative(dp(this, 14), dp(this, 12), dp(this, 14), dp(this, 12));
         if (editing != null) {
             input.setText(editing.text);
@@ -220,4 +220,14 @@ public class InstructionsActivity extends Screen {
                 .setNegativeButton(R.string.jardive_instructions_cancel, null)
                 .show();
     }
+
+    private static android.graphics.drawable.GradientDrawable roundedStroke(android.content.Context ctx, int fill, int radiusDp, int strokeColor, int strokeDp) {
+        float d = ctx.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable gd = new android.graphics.drawable.GradientDrawable();
+        gd.setColor(fill);
+        gd.setCornerRadius(radiusDp * d);
+        gd.setStroke(Math.max(1, Math.round(strokeDp * d)), strokeColor);
+        return gd;
+    }
+
 }

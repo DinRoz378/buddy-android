@@ -936,7 +936,7 @@ final class ChatHub {
                 sessions.add(ses, Kind.USER, text, null);
                 Sessions.Msg um = ses.messages.get(ses.messages.size() - 1);
                 for (Listener l : new ArrayList<>(listeners)) l.onMessage(ses, um);
-                add(ses, Kind.ASSISTANT, fast + " (fast-path · 0 tokens)");
+                add(ses, Kind.BUDDY, fast + " (fast-path · 0 tokens)");
                 changed();
                 return null;
             }

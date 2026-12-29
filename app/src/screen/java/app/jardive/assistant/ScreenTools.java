@@ -2690,10 +2690,6 @@ final class ScreenTools implements ToolProvider {
         }
     }
 
-    private String frontPkg(ScreenCall c) {
-        JSONObject f = front(c);
-        return f == null ? "" : f.optString("pkg", "");
-    }
 
     private JSONObject screenshotOnce(ScreenCall c, boolean som) throws Exception {
         screen().setBubblePassThrough(true);
